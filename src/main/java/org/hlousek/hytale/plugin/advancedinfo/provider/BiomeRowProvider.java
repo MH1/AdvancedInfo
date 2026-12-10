@@ -16,7 +16,7 @@ public final class BiomeRowProvider implements InfoRowProvider {
     @Override
     @Nonnull
     public String text(@Nonnull InfoContext ctx) {
-        WorldMapTracker tracker = ctx.player().getWorldMapTracker();
+        WorldMapTracker tracker = ctx.playerRef().getWorldMapTracker();
         String biomeName = tracker != null ? tracker.getCurrentBiomeName() : null;
         return biomeName != null ? biomeName : "Unknown";
     }

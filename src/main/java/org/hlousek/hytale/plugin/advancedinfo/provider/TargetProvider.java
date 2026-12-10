@@ -30,7 +30,7 @@ import com.hypixel.hytale.builtin.teleport.Warp;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
 import com.hypixel.hytale.server.core.modules.block.components.ItemContainerBlock;
-import com.hypixel.hytale.builtin.path.entities.PatrolPathMarkerEntity;
+import com.hypixel.hytale.builtin.path.components.PatrolPathMarkerComponent;
 import com.hypixel.hytale.math.shape.Box;
 import com.hypixel.hytale.math.util.ChunkUtil;
 import com.hypixel.hytale.server.core.universe.world.chunk.section.BlockComponentSection;
@@ -39,8 +39,8 @@ import com.hypixel.hytale.server.core.util.FillerBlockUtil;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.TargetUtil;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
-import com.hypixel.hytale.server.spawning.beacons.LegacySpawnBeaconEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
+import com.hypixel.hytale.server.spawning.beacons.LegacySpawnBeaconComponent;
 import com.hypixel.hytale.server.spawning.spawnmarkers.SpawnMarkerEntity;
 import org.hlousek.hytale.plugin.advancedinfo.settings.PlayerHudSettings;
 import org.joml.Vector2d;
@@ -143,8 +143,8 @@ public final class TargetProvider {
      */
     private static boolean isMarker(@Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> entity) {
         return store.getComponent(entity, SpawnMarkerEntity.getComponentType()) != null
-            || store.getComponent(entity, LegacySpawnBeaconEntity.getComponentType()) != null
-            || store.getComponent(entity, PatrolPathMarkerEntity.getComponentType()) != null;
+            || store.getComponent(entity, LegacySpawnBeaconComponent.getComponentType()) != null
+            || store.getComponent(entity, PatrolPathMarkerComponent.getComponentType()) != null;
     }
 
     /** Describes a living/named entity, or returns null when nothing meaningful can be shown for it. */
@@ -152,7 +152,7 @@ public final class TargetProvider {
     private static TargetInfo describeEntity(@Nonnull InfoContext ctx, @Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> entity) {
         DisplayNameComponent displayName = store.getComponent(entity, DisplayNameComponent.getComponentType());
         PlayerRef targetPlayerRef = store.getComponent(entity, PlayerRef.getComponentType());
-        NPCEntity npcEntity = store.getComponent(entity, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(entity, NPCComponent.getComponentType());
 
         String text = null;
         if (displayName != null && displayName.getDisplayName() != null) {
@@ -161,8 +161,8 @@ public final class TargetProvider {
         if (isBlank(text) && targetPlayerRef != null) {
             text = targetPlayerRef.getUsername();
         }
-        if (isBlank(text) && npcEntity != null && npcEntity.getRoleName() != null) {
-            text = stripNamespace(npcEntity.getRoleName());
+        if (isBlank(text) && npc != null && npc.getRoleName() != null) {
+            text = stripNamespace(npc.getRoleName());
         }
         if (isBlank(text)) {
             ModelComponent targetModel = store.getComponent(entity, ModelComponent.getComponentType());
@@ -184,7 +184,7 @@ public final class TargetProvider {
             }
         }
 
-        String source = npcEntity != null ? packOwnerOfNpc(npcEntity.getNPCTypeId()) : null;
+        String source = npc != null ? packOwnerOfNpc(npc.getNPCTypeId()) : null;
         return finish(text, source, healthPct);
     }
 

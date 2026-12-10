@@ -4,9 +4,9 @@ import com.hypixel.hytale.math.vector.Transform;
 import org.joml.Vector3d;
 import com.hypixel.hytale.server.core.modules.i18n.I18nModule;
 import com.hypixel.hytale.server.core.universe.world.World;
-import com.hypixel.hytale.server.worldgen.chunk.ChunkGenerator;
-import com.hypixel.hytale.server.worldgen.chunk.ZoneBiomeResult;
-import com.hypixel.hytale.server.worldgen.zone.Zone;
+import com.hypixel.hytale.builtin.worldgen.chunk.ChunkGenerator;
+import com.hypixel.hytale.builtin.worldgen.chunk.ZoneBiomeResult;
+import com.hypixel.hytale.builtin.worldgen.zone.Zone;
 import org.hlousek.hytale.plugin.advancedinfo.settings.PlayerHudSettings;
 
 import javax.annotation.Nonnull;

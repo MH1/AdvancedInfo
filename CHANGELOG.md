@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.5.0 (2026-12-10)
+
+- Requires Hytale server 0.8.x.
+
 ## v1.4.0 (2026-11-01)
 
 - The storage panel can be placed right above the crosshair with the vertical alignment `middle` (`/ai storage align <h> middle`, dropdown in the Storage tab). In that position it widens up to one and a half times the info panel width when the items do not fit into the configured rows.
